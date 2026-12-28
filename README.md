@@ -1,16 +1,16 @@
-# ReadBible2026
+# ReadBible
 
-2026 성경통독 진도 관리 웹앱
+성경통독 진도 관리 웹앱
 
 ---
 
 ## 서비스 URL
 
-**https://greatacme.github.io/ReadBible2026/**
+**https://greatacme.github.io/ReadBible/**
 
 그룹 링크 형식:
 ```
-https://greatacme.github.io/ReadBible2026/index.html?group=그룹코드
+https://greatacme.github.io/ReadBible/index.html?group=그룹코드&ministry=시즌코드
 ```
 
 ---

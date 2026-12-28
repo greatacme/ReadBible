@@ -1,8 +1,8 @@
-# CLAUDE.md — ReadBible2026
+# CLAUDE.md — ReadBible
 
 ## 프로젝트 개요
 
-2026년 성경통독 진도 관리 웹앱. GitHub Pages 정적 사이트 + Supabase(PostgreSQL) 조합.
+성경통독 진도 관리 웹앱. GitHub Pages 정적 사이트 + Supabase(PostgreSQL) 조합.
 별도 백엔드 없이 브라우저에서 Supabase REST API에 직접 접근한다.
 
 ---
@@ -160,7 +160,7 @@ bible.html은 사용자의 `bible_ver_cd`에 따라 본문 소스를 분기한�
 ## 배포
 
 GitHub Pages (main 브랜치 root). push 시 자동 배포.
-서비스 URL: https://greatacme.github.io/ReadBible2026/
+서비스 URL: https://greatacme.github.io/ReadBible/
 
 ---
 

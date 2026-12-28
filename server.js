@@ -124,6 +124,6 @@ const server = http.createServer((req, res) => {
 })
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`ReadBible2026 server: http://127.0.0.1:${port}/`)
+  console.log(`ReadBible server: http://127.0.0.1:${port}/`)
   console.log('YouVersion proxy: /youversion/*')
 })
