@@ -63,7 +63,7 @@ https://greatacme.github.io/ReadBible/index.html?group=그룹코드&ministry=시
 - 장별 체크박스 → 체크 즉시 저장
 
 **성경 읽기 화면** (`bible.html?...&group=...`)
-- 장 본문 표시 (helloao.org API 또는 Supabase verse 테이블)
+- 장 본문 표시 (bolls.life API, YouVersion API 또는 Supabase verse 테이블)
 - 헤더에 플랜 날짜(월/일(요일)) 표시
 - 끝까지 스크롤 시 자동 완료 체크
 - 이전/다음 장 이동

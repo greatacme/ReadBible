@@ -183,6 +183,7 @@
       '베드로전서':'1PE','베드로후서':'2PE','요한1서':'1JN','요한2서':'2JN',
       '요한3서':'3JN','유다서':'JUD','요한계시록':'REV'
     }
+    const BOOK_IDS = Object.fromEntries(Object.keys(BOOK_CODES).map((name, i) => [name, i + 1]))
 
     const p          = new URLSearchParams(location.search)
     const nickname   = p.get('nickname')
@@ -521,7 +522,7 @@
 
       // bibleVerCd 분기:
       // - 'KLB': YouVersion API (현대인의 성경)
-      // - 'KJV': helloao.org API (개역한글)
+      // - 'KJV': bolls.life API (개역한글)
       // - 그 외 (RNKSV 등): Supabase verse 테이블
       if (youVersionBibleIds[bibleVerCd]) {
         await loadChapterFromYouVersion(youVersionBibleIds[bibleVerCd])
@@ -533,20 +534,27 @@
       setTimeout(checkScroll, 200)
     }
 
-    // ── helloao.org API로 본문 로드 (기존 방식) ──────────────────────────
+    // ── bolls.life API로 본문 로드 (개역한글) ────────────────────────────
     async function loadChapterFromAPI() {
-      const code = BOOK_CODES[book]
-      if (!code) {
+      const bookId = BOOK_IDS[book]
+      if (!bookId) {
         document.getElementById('content').innerHTML =
           '<p class="text-red-500 text-center py-10">알 수 없는 성경 책 이름입니다</p>'
         return
       }
       try {
-        const res    = await fetch(`https://bible.helloao.org/api/kor_old/${code}/${chapterNo}.json`)
-        const data   = await res.json()
-        const verses = data.chapter.content.filter(c => c.type === 'verse')
-        renderVerses(verses.map(v => ({ verse: v.number, text: v.content.join(' ') })))
+        const res = await fetch(`https://bolls.life/get-text/KRV/${bookId}/${chapterNo}/`)
+        if (!res.ok) throw new Error(`API 오류: ${res.status}`)
+        const verses = await res.json()
+        if (!Array.isArray(verses) || verses.length === 0) {
+          throw new Error('본문 데이터가 비어 있습니다')
+        }
+        renderVerses(verses.map(v => ({
+          verse: v.verse,
+          text: String(v.text ?? '').trim()
+        })))
       } catch (e) {
+        console.error('bolls.life 본문 로드 오류:', e)
         document.getElementById('content').innerHTML =
           '<p class="text-red-500 text-center py-10">성경을 불러오지 못했습니다</p>'
       }

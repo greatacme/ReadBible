@@ -6,6 +6,11 @@
 - yymmdd.HH24mi: 배포 일시 (KST, 24시간제)
 
 ---
+## ver.5.0.261229.0919
+- improve: 개역한글(KRV) 성경 본문 API를 `bible.helloao.org`에서 `bolls.life`로 교체
+  - `bible.html`: `BOOK_IDS`(1~66) 매핑 추가 및 `loadChapterFromAPI()`를 `https://bolls.life/get-text/KRV/{bookId}/{chapterNo}/` 호출로 전환하여 기존 1,188장 / 30,991절 누락·잘림 문제(베드로전서 5장, 시편 118편, 시편 16편 등) 해결 (66권 / 1,189장 / 31,103절 전체 제공)
+  - `CLAUDE.md`, `README.md`: 개역한글 API 소스 설명을 `bolls.life`로 업데이트
+
 ## ver.4.13.261228.1130
 - improve: 시즌·플랜 상태 관리 UI 정리 및 활성(`ACTIVE`) 항목 전용 선택 제한
   - `admin.html`: 시즌 목록 카드의 즉시 상태 변경 드롭다운 제거(수정 화면 안에서만 변경하도록 정리), 플랜 관리에 상태(`ACTIVE`/`READONLY`/`CLOSED`) 배지 표시 및 신규 등록·정보 수정 시 상태 변경 기능 추가

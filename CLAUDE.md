@@ -50,7 +50,7 @@ verse   (version_id, book_id, chapter, verse, text)
 ```
 
 - `groups` — group_code 를 plan_set_id / version_id 에 매핑. home.html에서 사전 생성 가능
-- `groups.version_id` — NULL이면 helloao.org API 사용, 값이 있으면 Supabase verse 테이블 사용
+- `groups.version_id` — NULL이면 bolls.life API 사용, 값이 있으면 Supabase verse 테이블 사용
 - `users.nickname` + `users.group_code` 복합 UNIQUE → 그룹 내 닉네임 중복 불가
 - `plans.plan_set_id` — 읽기 플랜 구분. 1/2/3 = 각 그룹용 플랜
 - `plans.sort_order` — plan_set_id 내에서만 고유하면 됨 (인접 장 탐색에 사용)
@@ -120,7 +120,7 @@ sb.rpc('get_stats', { p_group_code: groupCode })
 bible.html은 사용자의 `bible_ver_cd`에 따라 본문 소스를 분기한다:
 
 - `bible_ver_cd = 'KLB'` → YouVersion Platform API [현대인의 성경]
-- `bible_ver_cd = 'KJV'` (기본값) → helloao.org API [개역한글]
+- `bible_ver_cd = 'KJV'` (기본값) → bolls.life API [개역한글]
 - 그 외 (RNKSV 등) → Supabase `verse` 테이블
 
 ### 성경 버전 설정
@@ -203,7 +203,7 @@ npm start   # (동일)
 |------|----------|------|
 | KLB (현대인의 성경) | 86 | YouVersion 프록시 |
 | NIV11 | 111 | YouVersion 프록시 |
-| KJV (개역한글) | — | helloao.org API 직접 호출 |
+| KJV (개역한글) | — | bolls.life API 직접 호출 |
 
 ---
 
