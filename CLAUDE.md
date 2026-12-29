@@ -119,8 +119,8 @@ sb.rpc('get_stats', { p_group_code: groupCode })
 
 bible.html은 사용자의 `bible_ver_cd`에 따라 본문 소스를 분기한다:
 
-- `bible_ver_cd = 'KLB'` → YouVersion Platform API [현대인의 성경]
-- `bible_ver_cd = 'KJV'` (기본값) → bolls.life API [개역한글]
+- `bible_ver_cd = 'KLB'` / `'NIV11'` / `'NIrV'` → YouVersion Platform API [현대인의 성경 / NIV(2011) / NIrV]
+- `bible_ver_cd = 'KJV'` (기본값) / `'BSB'` → bolls.life API [개역한글 / BSB]
 - 그 외 (RNKSV 등) → Supabase `verse` 테이블
 
 ### 성경 버전 설정
@@ -203,7 +203,9 @@ npm start   # (동일)
 |------|----------|------|
 | KLB (현대인의 성경) | 86 | YouVersion 프록시 |
 | NIV11 | 111 | YouVersion 프록시 |
-| KJV (개역한글) | — | bolls.life API 직접 호출 |
+| NIrV (쉬운 영어) | 110 | YouVersion 프록시 |
+| KJV (개역한글) | — | bolls.life API 직접 호출 (`KRV`) |
+| BSB (현대 영어) | — | bolls.life API 직접 호출 (`BSB`) |
 
 ---
 

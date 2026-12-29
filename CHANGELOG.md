@@ -6,6 +6,11 @@
 - yymmdd.HH24mi: 배포 일시 (KST, 24시간제)
 
 ---
+## ver.5.1.261229.0951
+- feat: 영어 성경 버전 2종(`NIrV`, `BSB`) 추가 (총 5개 버전 지원)
+  - `bible.html`: `NIrV`(YouVersion API `bible_id: 110`, 쉬운 영어) 및 `BSB`(bolls.life API, Berean Standard Bible, CC0 퍼블릭 도메인) 연동, 출처 표기(`getBibleSourceNotice`) 및 헤더 드롭다운 옵션 추가
+  - `edit.html`: 개인 설정 성경 버전 선택 목록에 `NIrV (쉬운 영어)`, `BSB (현대 영어)` 추가
+
 ## ver.5.0.261229.0919
 - improve: 개역한글(KRV) 성경 본문 API를 `bible.helloao.org`에서 `bolls.life`로 교체
   - `bible.html`: `BOOK_IDS`(1~66) 매핑 추가 및 `loadChapterFromAPI()`를 `https://bolls.life/get-text/KRV/{bookId}/{chapterNo}/` 호출로 전환하여 기존 1,188장 / 30,991절 누락·잘림 문제(베드로전서 5장, 시편 118편, 시편 16편 등) 해결 (66권 / 1,189장 / 31,103절 전체 제공)

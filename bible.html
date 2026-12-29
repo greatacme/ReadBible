@@ -116,6 +116,8 @@
       <option value="KJV">개역한글</option>
       <option value="KLB">현대인의성경</option>
       <option value="NIV11">NIV(2011)</option>
+      <option value="NIrV">NIrV (쉬운영어)</option>
+      <option value="BSB">BSB</option>
     </select>
     <div id="saveIndicator" class="save-indicator">
       저장됨 ✓
@@ -247,7 +249,12 @@
 
     const youVersionBibleIds = {
       KLB: 86,
-      NIV11: 111
+      NIV11: 111,
+      NIrV: 110
+    }
+    const bollsLifeTranslations = {
+      KJV: 'KRV',
+      BSB: 'BSB'
     }
     const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind3bm9ocHByZGpudmRqY2NlZG5yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4MTY1NzYsImV4cCI6MjA4OTM5MjU3Nn0.GYpMk0VTi4lSsrWtiqeW5AZ3BulCUv3lg13_VBJeyd4'
     let bibleStructure = {}  // 성경 구조 캐시 (책별 절 정보)
@@ -255,7 +262,7 @@
     function syncBibleVersionPreview() {
       const select = document.getElementById('bibleVersionPreview')
       if (!select) return
-      select.value = youVersionBibleIds[bibleVerCd] ? bibleVerCd : 'KJV'
+      select.value = (youVersionBibleIds[bibleVerCd] || bollsLifeTranslations[bibleVerCd]) ? bibleVerCd : 'KJV'
     }
 
     function getBibleSourceNotice() {
@@ -265,6 +272,12 @@
       if (bibleVerCd === 'NIV11') {
         return 'NIV11 © Biblica, Inc. Used by permission. Provided via YouVersion API.'
       }
+      if (bibleVerCd === 'NIrV') {
+        return 'NIrV © 1996, 1998, 2014 Biblica, Inc. Used by permission. Provided via YouVersion API.'
+      }
+      if (bibleVerCd === 'BSB') {
+        return 'BSB (Berean Standard Bible) — Public Domain (CC0).'
+      }
       return ''
     }
 
@@ -273,7 +286,7 @@
 
     async function changeBibleVersion(nextVersion) {
       const select = document.getElementById('bibleVersionPreview')
-      const normalizedVersion = nextVersion === 'KLB' || nextVersion === 'NIV11' ? nextVersion : 'KJV'
+      const normalizedVersion = (youVersionBibleIds[nextVersion] || bollsLifeTranslations[nextVersion]) ? nextVersion : 'KJV'
       const prevVersion = bibleVerCd
       if (normalizedVersion === prevVersion) return
 
@@ -521,21 +534,21 @@
       }
 
       // bibleVerCd 분기:
-      // - 'KLB': YouVersion API (현대인의 성경)
-      // - 'KJV': bolls.life API (개역한글)
+      // - 'KLB', 'NIV11', 'NIrV': YouVersion API
+      // - 'KJV'(개역한글), 'BSB': bolls.life API
       // - 그 외 (RNKSV 등): Supabase verse 테이블
       if (youVersionBibleIds[bibleVerCd]) {
         await loadChapterFromYouVersion(youVersionBibleIds[bibleVerCd])
-      } else if (bibleVerCd === 'KJV') {
-        await loadChapterFromAPI()
+      } else if (bollsLifeTranslations[bibleVerCd]) {
+        await loadChapterFromAPI(bollsLifeTranslations[bibleVerCd])
       } else {
         await loadChapterFromDB(bibleVerCd)
       }
       setTimeout(checkScroll, 200)
     }
 
-    // ── bolls.life API로 본문 로드 (개역한글) ────────────────────────────
-    async function loadChapterFromAPI() {
+    // ── bolls.life API로 본문 로드 (개역한글 / BSB) ──────────────────────
+    async function loadChapterFromAPI(translation = 'KRV') {
       const bookId = BOOK_IDS[book]
       if (!bookId) {
         document.getElementById('content').innerHTML =
@@ -543,7 +556,7 @@
         return
       }
       try {
-        const res = await fetch(`https://bolls.life/get-text/KRV/${bookId}/${chapterNo}/`)
+        const res = await fetch(`https://bolls.life/get-text/${translation}/${bookId}/${chapterNo}/`)
         if (!res.ok) throw new Error(`API 오류: ${res.status}`)
         const verses = await res.json()
         if (!Array.isArray(verses) || verses.length === 0) {
@@ -554,7 +567,7 @@
           text: String(v.text ?? '').trim()
         })))
       } catch (e) {
-        console.error('bolls.life 본문 로드 오류:', e)
+        console.error(`bolls.life(${translation}) 본문 로드 오류:`, e)
         document.getElementById('content').innerHTML =
           '<p class="text-red-500 text-center py-10">성경을 불러오지 못했습니다</p>'
       }
