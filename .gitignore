@@ -4,3 +4,6 @@ __pycache__/
 .venv/
 proxy_local.py
 .env
+backups/
+docs/
+plans_csv/

@@ -169,7 +169,7 @@ GitHub Pages (main 브랜치 root). push 시 자동 배포.
 ### .env 파일 (프로젝트 루트에 위치, .gitignore 적용)
 
 ```dotenv
-YOUVERSION_API_KEY=RNuGQ8nIJAkPojszfsd3VY3djsIAvxTaGAvs2YZkiA79VVjK
+YOUVERSION_API_KEY=<YOUR_YOUVERSION_API_KEY>
 PORT=3000
 ```
 
