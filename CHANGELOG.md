@@ -6,6 +6,10 @@
 - yymmdd.HH24mi: 배포 일시 (KST, 24시간제)
 
 ---
+## ver.5.2.261231.0849
+- improve: 마감(`CLOSED`) 및 읽기 전용(`READONLY`) 시즌 안내 화면에서 새 시즌 이동 버튼 제거
+  - `season-status.js`: 진행 중인 새 시즌 이동 링크 버튼을 제거하고, 안내받은 새 시즌 링크로 접속하도록 안내 문구만 표시
+
 ## ver.5.1.261229.0951
 - feat: 영어 성경 버전 2종(`NIrV`, `BSB`) 추가 (총 5개 버전 지원)
   - `bible.html`: `NIrV`(YouVersion API `bible_id: 110`, 쉬운 영어) 및 `BSB`(bolls.life API, Berean Standard Bible, CC0 퍼블릭 도메인) 연동, 출처 표기(`getBibleSourceNotice`) 및 헤더 드롭다운 옵션 추가
