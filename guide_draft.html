@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>성경통독 휴대폰 사용 안내 (초안)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background: #e2e8f0;
+      color: #111827;
+      padding: 16px 12px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .toolbar {
+      width: 100%;
+      max-width: 400px;
+      background: #1e3a8a;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .toolbar button {
+      background: #ffffff;
+      color: #1e3a8a;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 세로형 모바일 카드 페이지 */
+    .page {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+      padding: 18px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .page-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badge {
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .badge.green { background: #15803d; }
+    .badge.dark { background: #334155; }
+    .page-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+    .em-blue { color: #1d4ed8; }
+    .em-red { color: #dc2626; }
+    .em-green { color: #15803d; }
+
+    /* 스크린샷 프레임 */
+    .shot-wrap {
+      position: relative;
+      width: 100%;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .shot-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* 풀 폰 화면 목업 프레임 */
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      border: 3px solid #334155;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #f1f5f9;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+    }
+    .status-bar {
+      background: #ffffff;
+      padding: 6px 16px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .status-bar.ios {
+      padding: 7px 18px 5px;
+    }
+    .dynamic-island {
+      width: 72px;
+      height: 16px;
+      background: #0f172a;
+      border-radius: 999px;
+    }
+    .phone-body {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+    .phone-body.tall {
+      height: 430px;
+    }
+    .phone-body img {
+      width: 100%;
+      display: block;
+    }
+    .phone-dim {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.32);
+    }
+
+    /* 브라우저 상단/하단 바 */
+    .chrome-bar {
+      background: #ffffff;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+      color: #334155;
+      gap: 8px;
+    }
+    .chrome-bar.bottom {
+      border-bottom: none;
+      border-top: 1px solid #cbd5e1;
+      padding: 8px 16px 10px;
+      font-size: 18px;
+      color: #475569;
+    }
+    .url-box {
+      flex: 1;
+      background: #f1f5f9;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      color: #475569;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .url-box.center { text-align: center; }
+    .tab-count {
+      width: 20px;
+      height: 20px;
+      border: 1.8px solid #475569;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ios-home-bar {
+      background: #ffffff;
+      padding: 2px 0 6px;
+      display: flex;
+      justify-content: center;
+    }
+    .ios-home-bar span {
+      width: 110px;
+      height: 4px;
+      border-radius: 999px;
+      background: #0f172a;
+      opacity: 0.25;
+    }
+
+    /* 드롭다운 / 팝업 메뉴 */
+    .popup-menu {
+      position: absolute;
+      top: 6px;
+      right: 10px;
+      width: 205px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+      padding: 6px 0;
+      z-index: 5;
+      font-size: 13.5px;
+      color: #334155;
+    }
+    .popup-item {
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .popup-item.muted { color: #94a3b8; }
+    /* 버튼 위 원형 번호 배지 */
+    .btn-num {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #dc2626;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.45);
+      z-index: 8;
+      line-height: 1;
+    }
+    .popup-item.highlight {
+      position: relative;
+      margin: 2px 6px;
+      padding: 8px 10px 8px 16px;
+      border: 2.5px solid #ef4444;
+      border-radius: 9px;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-weight: 900;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+    }
+
+    /* 삼성 인터넷 하단 메뉴 시트 */
+    .samsung-sheet {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px 10px 12px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.3);
+      z-index: 5;
+    }
+    .samsung-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px 4px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .sg-cell {
+      padding: 7px 3px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .sg-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+    .sg-cell.highlight {
+      position: relative;
+      border: 2.5px solid #ef4444;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-weight: 900;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+    }
+    .next-strip {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .mini-chip {
+      background: #fef2f2;
+      border: 1.5px solid #ef4444;
+      color: #b91c1c;
+      border-radius: 7px;
+      padding: 3px 8px;
+    }
+
+    /* 아이폰 공유 시트 */
+    .ios-sheet-modal {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #f2f2f7;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      padding: 10px 14px 14px;
+      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.25);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      margin: 0 auto 2px;
+    }
+    .sheet-site {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .sheet-site strong {
+      display: block;
+      font-size: 13.5px;
+      color: #0f172a;
+    }
+    .sheet-list {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: visible;
+    }
+    .sheet-row {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: #94a3b8;
+      font-weight: 600;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .sheet-row.highlight {
+      position: relative;
+      border: 2.5px solid #ef4444;
+      border-radius: 10px;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-size: 15px;
+      font-weight: 900;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+    }
+    .ios-plus {
+      width: 22px;
+      height: 22px;
+      border: 2px solid #b91c1c;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    /* 강조 버튼 아이콘 */
+    .red-ring {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 30px;
+      padding: 0 6px;
+      border: 2.5px solid #ef4444;
+      border-radius: 9px;
+      background: #fef2f2;
+      color: #dc2626;
+      font-weight: 900;
+      font-size: 17px;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22);
+    }
+
+    /* 빨간 강조 박스 */
+    .callout-box {
+      position: absolute;
+      border: 3px solid #ef4444;
+      border-radius: 10px;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22);
+      pointer-events: none;
+    }
+
+    /* 빨간 말풍선 태그 */
+    .callout-tag {
+      position: absolute;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(220, 38, 38, 0.35);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 6;
+    }
+    .callout-tag::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+    }
+    .callout-tag.arrow-up-right::after {
+      top: -7px;
+      right: 20px;
+      border-bottom: 8px solid #dc2626;
+    }
+    .callout-tag.arrow-up-center::after {
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-bottom: 8px solid #dc2626;
+    }
+    .callout-tag.arrow-down-right::after {
+      bottom: -7px;
+      right: 18px;
+      border-top: 8px solid #dc2626;
+    }
+    .callout-tag.arrow-down-center::after {
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-top: 8px solid #dc2626;
+    }
+
+    /* 항목 에디트 창 빨간 테두리 + 말풍선 */
+    .edit-box {
+      position: absolute;
+      left: 9.2%;
+      width: 81.6%;
+      border: 2px solid #ef4444;
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .edit-box::after {
+      content: attr(data-label);
+      position: absolute;
+      top: -27px;
+      right: 4px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3);
+    }
+    .edit-box::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      right: 22px;
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid #dc2626;
+    }
+    .edit-box.shift-left::after {
+      right: 52px;
+    }
+    .edit-box.shift-left::before {
+      right: 76px;
+    }
+
+    .note {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #991b1b;
+      text-align: center;
+    }
+    .tip {
+      background: #fefce8;
+      border: 1.5px solid #fde047;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #854d0e;
+      text-align: center;
+    }
+    .done-tip {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #166534;
+      text-align: center;
+    }
+
+    /* 바탕화면(홈 화면) 완성 목업 */
+    .homescreen {
+      position: relative;
+      width: 100%;
+      height: 455px;
+      background: linear-gradient(160deg, #dbeafe 0%, #eff6ff 45%, #fef3c7 100%);
+      padding: 18px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hs-clock {
+      text-align: center;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+    .hs-clock .time {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .hs-clock .date {
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .hs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 10px;
+      margin-top: 8px;
+    }
+    .hs-app {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+    }
+    .hs-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+    }
+    .hs-icon.muted { opacity: 0.55; }
+    .hs-icon.bible {
+      background: #ffffff;
+      padding: 5px;
+      border: 3px solid #ef4444;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25), 0 6px 16px rgba(220, 38, 38, 0.25);
+    }
+    .hs-icon.bible img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .hs-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .hs-label.muted { color: #64748b; opacity: 0.7; }
+    .hs-label.bible {
+      color: #b91c1c;
+      font-weight: 900;
+      background: #fef2f2;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .hs-dock {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      opacity: 0.65;
+    }
+    .hs-dock-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .page-footer {
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; gap: 0; }
+      .toolbar { display: none; }
+      .page {
+        max-width: 100%;
+        width: 105mm;
+        box-shadow: none;
+        border: 1px solid #e2e8f0;
+        border-radius: 0;
+        page-break-after: always;
+        break-after: page;
+        margin: 0 auto;
+      }
+      .page:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span>성경통독 사용 안내 (8장)</span>
+    <div style="display:flex; gap:6px;">
+      <a href="성경통독_사용안내_이미지.zip" download="성경통독_사용안내_이미지.zip"
+        style="background:#facc15; color:#1e293b; text-decoration:none; border-radius:8px; padding:6px 10px; font-size:12.5px; font-weight:800; white-space:nowrap;">ZIP 다운로드</a>
+      <button onclick="window.print()">PDF / 인쇄</button>
+    </div>
+  </div>
+
+  <!-- ==================== 1장: 개인 설정 버튼 위치 ==================== -->
+  <section class="page" data-card="personal1">
+    <div class="page-top">
+      <span class="badge">1. 개인 설정</span>
+      <span class="page-num">1 / 8</span>
+    </div>
+
+    <h1>① 오른쪽 위 <span class="em-red">[개인 설정]</span> 누르기</h1>
+
+    <div class="shot-wrap">
+      <img src="guide_assets/step1_record.png" alt="성경통독 기록 화면 개인 설정 버튼 위치" />
+      <div class="callout-box" style="left: 78.5%; top: 3.0%; width: 18.8%; height: 7.0%;">
+        <span class="btn-num">1</span>
+      </div>
+      <div class="callout-tag arrow-up-right" style="right: 3%; top: 12.2%;">여기를 누르세요</div>
+    </div>
+
+    <div class="page-footer">
+      <span>연세대학교회 성경통독</span>
+      <span>다음 장 →</span>
+    </div>
+  </section>
+
+  <!-- ==================== 2장: 수정 후 저장 ==================== -->
+  <section class="page" data-card="personal2">
+    <div class="page-top">
+      <span class="badge">1. 개인 설정</span>
+      <span class="page-num">2 / 8</span>
+    </div>
+
+    <h1>② 내용 수정 후 파란 <span class="em-blue">[저장]</span> 누르기</h1>
+
+    <div class="shot-wrap">
+      <img src="guide_assets/step2_edit.png" alt="개인 설정 화면" />
+      <div class="edit-box" data-label="✏️ 이름 변경" style="top: 18.3%; height: 7.4%;"></div>
+      <div class="edit-box" data-label="👥 조 변경" style="top: 32.5%; height: 7.4%;"></div>
+      <div class="edit-box" data-label="📖 성경 버전 변경" style="top: 46.7%; height: 7.4%;"></div>
+      <div class="edit-box shift-left" data-label="🔍 글자크기 조정" style="top: 61.6%; height: 6.4%;"></div>
+      <div class="callout-box" style="left: 8.6%; top: 70.9%; width: 82.8%; height: 8.8%;">
+        <span class="btn-num">2</span>
+      </div>
+      <div class="callout-tag arrow-up-center" style="left: 50%; transform: translateX(-50%); top: 81.2%;">수정 후 꼭 누르세요</div>
+    </div>
+
+    <div class="note">
+      ⚠️ 맨 아래 빨간 [계정 삭제]는 누르지 마세요
+    </div>
+
+    <div class="page-footer">
+      <span>연세대학교회 성경통독</span>
+      <span>다음 장: 바탕화면 바로가기 →</span>
+    </div>
+  </section>
+
+  <!-- ==================== 3장: 갤럭시 1단계 (카톡 -> 브라우저) ==================== -->
+  <section class="page" data-card="galaxy1">
+    <div class="page-top">
+      <span class="badge green">2. 바로가기 (갤럭시)</span>
+      <span class="page-num">3 / 8</span>
+    </div>
+
+    <h1>① 카톡에서 <span class="em-red">[다른 브라우저로 열기]</span></h1>
+
+    <div class="tip">
+      💡 카톡으로 받은 <strong>우리 조 링크</strong>를 바탕화면에 꺼내두는 방법입니다
+    </div>
+
+    <div class="phone-frame">
+      <div class="status-bar">
+        <span>12:30</span>
+        <span>5G &nbsp; 🔋 88%</span>
+      </div>
+      <div class="chrome-bar">
+        <span style="font-size:16px;">✕</span>
+        <div class="url-box">연세대학교회 성경통독 · greatacme.github.io</div>
+        <span class="red-ring"><span class="btn-num">1</span>⋮</span>
+      </div>
+      <div class="phone-body">
+        <img src="guide_assets/step3_index.png" alt="그룹 메인 화면" />
+        <div class="phone-dim"></div>
+
+        <!-- 카톡 우측 상단 팝업 메뉴 -->
+        <div class="popup-menu">
+          <div class="popup-item muted">새로고침</div>
+          <div class="popup-item muted">URL 복사</div>
+          <div class="popup-item highlight"><span class="btn-num">2</span>다른 브라우저로 열기</div>
+          <div class="popup-item muted">공유하기</div>
+        </div>
+        <div class="callout-tag arrow-up-right" style="right: 14px; top: 158px;">① ⋮ 누르고 ② 여기 누르기</div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>연세대학교회 성경통독</span>
+      <span>다음 장: 삼성 인터넷 / 크롬 →</span>
+    </div>
+  </section>
+
+  <!-- ==================== 4장: 갤럭시 2단계 (삼성 인터넷) ==================== -->
+  <section class="page" data-card="galaxy2">
+    <div class="page-top">
+      <span class="badge green">2. 바로가기 (갤럭시 · 삼성 인터넷)</span>
+      <span class="page-num">4 / 8</span>
+    </div>
+
+    <h1>② 아래 <span class="em-red">[≡]</span> → <span class="em-red">[현재 페이지 추가]</span></h1>
+
+    <div class="phone-frame">
+      <div class="status-bar">
+        <span>12:30</span>
+        <span>5G &nbsp; 🔋 88%</span>
+      </div>
+      <div class="chrome-bar">
+        <div class="url-box">🔒 greatacme.github.io/ReadBible</div>
+        <span style="font-size:15px;">↻</span>
+      </div>
+      <div class="phone-body">
+        <img src="guide_assets/step3_index.png" alt="그룹 메인 화면" />
+        <div class="phone-dim"></div>
+
+        <!-- 삼성 인터넷 하단 메뉴 시트 -->
+        <div class="samsung-sheet">
+          <div class="samsung-grid">
+            <div class="sg-cell"><span class="sg-icon">＋</span><span>새 탭</span></div>
+            <div class="sg-cell highlight"><span class="btn-num">2</span><span class="sg-icon">📥</span><span>현재 페이지 추가</span></div>
+            <div class="sg-cell"><span class="sg-icon">🔗</span><span>공유</span></div>
+            <div class="sg-cell"><span class="sg-icon">🔍</span><span>페이지 찾기</span></div>
+            <div class="sg-cell"><span class="sg-icon">⭐</span><span>북마크</span></div>
+            <div class="sg-cell"><span class="sg-icon">🕒</span><span>방문 기록</span></div>
+            <div class="sg-cell"><span class="sg-icon">Aa</span><span>글자 크기</span></div>
+            <div class="sg-cell"><span class="sg-icon">⚙️</span><span>설정</span></div>
+          </div>
+          <div class="next-strip">
+            <span>눌러서</span>
+            <span class="mini-chip">③ 홈 화면</span>
+            <span>→</span>
+            <span class="mini-chip">④ 추가</span>
+          </div>
+        </div>
+        <div class="callout-tag arrow-down-center" style="left: 38%; transform: translateX(-50%); top: 182px;">② 여기 누르기</div>
+      </div>
+      <div class="chrome-bar bottom">
+        <span>‹</span>
+        <span>›</span>
+        <span>⌂</span>
+        <span>☆</span>
+        <span class="red-ring"><span class="btn-num">1</span>≡</span>
+      </div>
+    </div>
+
+    <div class="done-tip">
+      ✅ ① <strong>[≡]</strong> → ② <strong>[현재 페이지 추가]</strong> → ③ <strong>[홈 화면]</strong> → ④ <strong>[추가]</strong>
+    </div>
+
+    <div class="page-footer">
+      <span>연세대학교회 성경통독</span>
+      <span>크롬 사용자는 다음 장 →</span>
+    </div>
+  </section>
+
+  <!-- ==================== 5장: 갤럭시 2단계 (크롬 Chrome) ==================== -->
+  <section class="page" data-card="galaxy3">
+    <div class="page-top">
+      <span class="badge green">2. 바로가기 (갤럭시 · 크롬)</span>
+      <span class="page-num">5 / 8</span>
+    </div>
+
+    <h1>② 오른쪽 위 <span class="em-red">[⋮]</span> → <span class="em-red">[홈 화면에 추가]</span></h1>
+
+    <div class="phone-frame">
+      <div class="status-bar">
+        <span>12:30</span>
+        <span>5G &nbsp; 🔋 88%</span>
+      </div>
+      <div class="chrome-bar">
+        <span style="font-size:16px;">⌂</span>
+        <div class="url-box">🔒 greatacme.github.io/ReadBible</div>
+        <span class="tab-count">1</span>
+        <span class="red-ring"><span class="btn-num">1</span>⋮</span>
+      </div>
+      <div class="phone-body">
+        <img src="guide_assets/step3_index.png" alt="그룹 메인 화면" />
+        <div class="phone-dim"></div>
+
+        <!-- 크롬 우측 상단 드롭다운 메뉴 -->
+        <div class="popup-menu">
+          <div class="popup-item muted">새 탭</div>
+          <div class="popup-item muted">방문 기록</div>
+          <div class="popup-item muted">공유...</div>
+          <div class="popup-item highlight"><span class="btn-num">2</span>📱 홈 화면에 추가</div>
+          <div class="popup-item muted">데스크톱 사이트</div>
+          <div class="popup-item muted">설정</div>
+        </div>
+        <div class="callout-tag arrow-up-right" style="right: 14px; top: 244px;">② 누른 뒤 ③ [추가]</div>
+      </div>
+    </div>
+
+    <div class="done-tip">
+      ✅ ① <strong>[⋮]</strong> → ② <strong>[홈 화면에 추가]</strong> → ③ <strong>[추가]</strong>
+    </div>
+
+    <div class="page-footer">
+      <span>연세대학교회 성경통독</span>
+      <span>아이폰은 다음 장 →</span>
+    </div>
+  </section>
+
+  <!-- ==================== 6장: 아이폰 1단계 (카톡 -> 사파리) ==================== -->
+  <section class="page" data-card="iphone1">
+    <div class="page-top">
+      <span class="badge dark">2. 바로가기 (아이폰)</span>
+      <span class="page-num">6 / 8</span>
+    </div>
+
+    <h1>① 카톡 오른쪽 아래 <span class="em-red">[나침반]</span> 누르기</h1>
+
+    <div class="phone-frame">
+      <div class="status-bar ios">
+        <span>12:30</span>
+        <span class="dynamic-island"></span>
+        <span>5G 🔋</span>
+      </div>
+      <div class="chrome-bar">
+        <span style="font-size:15px;">✕</span>
+        <div class="url-box center">greatacme.github.io</div>
+        <span style="font-size:15px;">↻</span>
+      </div>
+      <div class="phone-body">
+        <img src="guide_assets/step3_index.png" alt="그룹 메인 화면" />
+        <div class="callout-tag arrow-down-right" style="right: 10px; bottom: 10px;">Safari로 열기 (여기 누르기)</div>
+      </div>
+      <div class="chrome-bar bottom">
+        <span>‹</span>
+        <span>›</span>
+        <span style="font-size:16px;">□↑</span>
+        <span class="red-ring" title="Safari">
+          <span class="btn-num">1</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9"/>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor"/>
+          </svg>
+        </span>
+      </div>
+      <div class="ios-home-bar"><span></span></div>
+    </div>
+
+    <div class="page-footer">
+      <span>연세대학교회 성경통독</span>
+      <span>다음 장 →</span>
+    </div>
+  </section>
+
+  <!-- ==================== 7장: 아이폰 2단계 (사파리 공유 -> 홈 화면에 추가) ==================== -->
+  <section class="page" data-card="iphone2">
+    <div class="page-top">
+      <span class="badge dark">2. 바로가기 (아이폰)</span>
+      <span class="page-num">7 / 8</span>
+    </div>
+
+    <h1>② <span class="em-red">[공유]</span> → <span class="em-red">[홈 화면에 추가]</span></h1>
+
+    <div class="phone-frame">
+      <div class="status-bar ios">
+        <span>12:30</span>
+        <span class="dynamic-island"></span>
+        <span>5G 🔋</span>
+      </div>
+      <div class="phone-body tall">
+        <img src="guide_assets/step3_index.png" alt="그룹 메인 화면" />
+        <div class="phone-dim"></div>
+
+        <!-- 아이폰 공유 시트 -->
+        <div class="ios-sheet-modal">
+          <div class="sheet-handle"></div>
+          <div class="sheet-site">
+            <strong>연세대학교회 성경통독</strong>
+            greatacme.github.io
+          </div>
+          <div class="sheet-list">
+            <div class="sheet-row"><span>복사하기</span><span>❐</span></div>
+            <div class="sheet-row"><span>책갈피 추가</span><span>📖</span></div>
+            <div class="sheet-row highlight">
+              <span class="btn-num">2</span>
+              <span style="padding-left:8px;">홈 화면에 추가</span>
+              <span class="ios-plus">+</span>
+            </div>
+            <div class="sheet-row"><span>페이지에서 찾기</span><span>🔍</span></div>
+          </div>
+        </div>
+        <div class="callout-tag arrow-down-center" style="left: 50%; transform: translateX(-50%); top: 136px;">② 누른 뒤 ③ 오른쪽 위 [추가]</div>
+      </div>
+      <div class="chrome-bar bottom">
+        <span>‹</span>
+        <span>›</span>
+        <span class="red-ring" title="공유">
+          <span class="btn-num">1</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"/>
+            <path d="M7 8l5-5 5 5"/>
+            <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>
+          </svg>
+        </span>
+        <span>📖</span>
+        <span>❐</span>
+      </div>
+      <div class="ios-home-bar"><span></span></div>
+    </div>
+
+    <div class="done-tip">
+      ✅ 바탕화면에 생긴 <strong>성경통독 아이콘</strong>을 눌러 바로 시작하세요!
+    </div>
+
+    <div class="page-footer">
+      <span>연세대학교회 성경통독</span>
+      <span>다음 장: 완성된 모습 →</span>
+    </div>
+  </section>
+
+  <!-- ==================== 8장: 바탕화면 완성 모습 ==================== -->
+  <section class="page" data-card="done">
+    <div class="page-top">
+      <span class="badge">완성! 바탕화면 확인</span>
+      <span class="page-num">8 / 8</span>
+    </div>
+
+    <h1>바탕화면에 <span class="em-blue">[성경통독]</span> 아이콘 완성!</h1>
+
+    <div class="phone-frame">
+      <div class="status-bar" style="background: #dbeafe;">
+        <span>12:30</span>
+        <span>5G &nbsp; 🔋 88%</span>
+      </div>
+      <div class="homescreen">
+        <div>
+          <div class="hs-clock">
+            <div class="time">12:30</div>
+            <div class="date">1월 2일 토요일</div>
+          </div>
+
+          <div class="hs-grid">
+            <div class="hs-app">
+              <div class="hs-icon muted" style="background:#facc15;">💬</div>
+              <span class="hs-label muted">카카오톡</span>
+            </div>
+            <div class="hs-app">
+              <div class="hs-icon muted" style="background:#e2e8f0;">📷</div>
+              <span class="hs-label muted">카메라</span>
+            </div>
+            <div class="hs-app">
+              <div class="hs-icon muted" style="background:#bfdbfe;">☀️</div>
+              <span class="hs-label muted">날씨</span>
+            </div>
+            <div class="hs-app">
+              <div class="hs-icon muted" style="background:#fecdd3;">🖼️</div>
+              <span class="hs-label muted">갤러리</span>
+            </div>
+
+            <div class="hs-app">
+              <div class="hs-icon muted" style="background:#e2e8f0;">⚙️</div>
+              <span class="hs-label muted">설정</span>
+            </div>
+            <div class="hs-app">
+              <div class="hs-icon muted" style="background:#bbf7d0;">📅</div>
+              <span class="hs-label muted">달력</span>
+            </div>
+            <div class="hs-app">
+              <div class="hs-icon bible">
+                <img src="favicon_io/apple-touch-icon.png" alt="성경통독 바로가기 아이콘" />
+              </div>
+              <span class="hs-label bible">연세대학교회...</span>
+            </div>
+            <div class="hs-app"></div>
+          </div>
+        </div>
+
+        <!-- 말풍선 안내 -->
+        <div class="callout-tag arrow-up-center" style="left: 62%; transform: translateX(-50%); top: 266px;">여기를 누르면 바로 열려요!</div>
+
+        <div class="hs-dock">
+          <div class="hs-dock-icon" style="background:#4ade80;">📞</div>
+          <div class="hs-dock-icon" style="background:#60a5fa;">✉️</div>
+          <div class="hs-dock-icon" style="background:#c084fc;">🌐</div>
+          <div class="hs-dock-icon" style="background:#94a3b8;">📷</div>
+        </div>
+      </div>
+      <div class="ios-home-bar" style="background:#fef3c7;"><span></span></div>
+    </div>
+
+    <div class="done-tip">
+      ✅ 이제 카톡을 찾지 않아도 <strong>성경통독 아이콘</strong>만 누르면 바로 열립니다!
+    </div>
+
+    <div class="page-footer">
+      <span>연세대학교회 성경통독</span>
+      <span>끝</span>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const exportId = new URLSearchParams(location.search).get('export')
+      if (!exportId) return
+
+      const configs = {
+        personal1: { card: 'personal1', badge: '개인 설정 방법', num: '1 / 2', footerRight: '다음 장 →' },
+        personal2: { card: 'personal2', badge: '개인 설정 방법', num: '2 / 2', footerRight: '끝' },
+        galaxy1:   { card: 'galaxy1',   badge: '갤럭시 바탕화면 바로가기', num: '1 / 4', footerRight: '다음 장: 삼성 인터넷 / 크롬 →' },
+        galaxy2:   { card: 'galaxy2',   badge: '갤럭시 · 삼성 인터넷', num: '2 / 4', footerRight: '크롬 사용자는 다음 장 →' },
+        galaxy3:   { card: 'galaxy3',   badge: '갤럭시 · 크롬(Chrome)', num: '3 / 4', footerRight: '다음 장: 완성된 모습 →' },
+        galaxy4:   { card: 'done',      badge: '갤럭시 · 완성!', num: '4 / 4', footerRight: '끝', isAndroidDone: true },
+        iphone1:   { card: 'iphone1',   badge: '아이폰 바탕화면 바로가기', num: '1 / 3', footerRight: '다음 장 →' },
+        iphone2:   { card: 'iphone2',   badge: '아이폰 · 사파리(Safari)', num: '2 / 3', footerRight: '다음 장: 완성된 모습 →' },
+        iphone3:   { card: 'done',      badge: '아이폰 · 완성!', num: '3 / 3', footerRight: '끝', isIosDone: true }
+      }
+      const cfg = configs[exportId]
+      if (!cfg) return
+
+      document.body.style.padding = '16px'
+      document.body.style.gap = '0'
+      document.body.style.overflow = 'hidden'
+      document.querySelector('.toolbar')?.remove()
+
+      document.querySelectorAll('.page').forEach(el => {
+        if (el.dataset.card !== cfg.card) {
+          el.remove()
+          return
+        }
+        const badgeEl = el.querySelector('.badge')
+        if (badgeEl) {
+          badgeEl.textContent = cfg.badge
+          if (exportId.startsWith('galaxy')) badgeEl.className = 'badge green'
+          else if (exportId.startsWith('iphone')) badgeEl.className = 'badge dark'
+          else badgeEl.className = 'badge'
+        }
+        const numEl = el.querySelector('.page-num')
+        if (numEl) numEl.textContent = cfg.num
+        const footerSpans = el.querySelectorAll('.page-footer span')
+        if (footerSpans.length >= 2) footerSpans[1].textContent = cfg.footerRight
+
+        if (cfg.isIosDone) {
+          const sb = el.querySelector('.status-bar')
+          if (sb) {
+            sb.classList.add('ios')
+            sb.innerHTML = '<span>12:30</span><span class="dynamic-island"></span><span>5G 🔋</span>'
+          }
+        }
+      })
+    })()
+  </script>
+</body>
+</html>
