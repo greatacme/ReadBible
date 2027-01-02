@@ -6,6 +6,9 @@
 - yymmdd.HH24mi: 배포 일시 (KST, 24시간제)
 
 ---
+## ver.5.4.270102.1220
+- improve: 개인 설정 화면(`edit.html`)의 `그룹 코드` 라벨을 `그룹(조)`로 변경
+
 ## ver.5.3.270102.1202
 - improve: 개인 글자 크기 설정을 Supabase DB(`users.font_size`)에 저장하도록 개선
   - `supabase_migration_users_font_size.sql`, `supabase_setup.sql`: `users.font_size smallint` 컬럼(`NULL` 허용, `100~240` 범위 체크 제약) 추가
