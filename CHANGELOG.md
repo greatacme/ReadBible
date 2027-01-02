@@ -6,6 +6,12 @@
 - yymmdd.HH24mi: 배포 일시 (KST, 24시간제)
 
 ---
+## ver.5.3.270102.1202
+- improve: 개인 글자 크기 설정을 Supabase DB(`users.font_size`)에 저장하도록 개선
+  - `supabase_migration_users_font_size.sql`, `supabase_setup.sql`: `users.font_size smallint` 컬럼(`NULL` 허용, `100~240` 범위 체크 제약) 추가
+  - `edit.html`: 로드 시 `users.font_size` 우선 적용(`NULL`이면 기존 `localStorage` 값 → 기본값 `120%` fallback), 저장 시 DB와 `localStorage` 동시 갱신
+  - `record.html`, `bible.html`: 초기 깜빡임 방지를 위해 `localStorage` 캐시 선적용 후 `users.font_size` 조회 결과로 동기화
+
 ## ver.5.2.261231.0849
 - improve: 마감(`CLOSED`) 및 읽기 전용(`READONLY`) 시즌 안내 화면에서 새 시즌 이동 버튼 제거
   - `season-status.js`: 진행 중인 새 시즌 이동 링크 버튼을 제거하고, 안내받은 새 시즌 링크로 접속하도록 안내 문구만 표시

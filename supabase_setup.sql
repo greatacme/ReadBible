@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS public.users (
   group_code text NOT NULL DEFAULT '0',
   ministry_cd text NOT NULL DEFAULT '0',
   bible_ver_cd text,
+  font_size smallint CHECK (font_size IS NULL OR (font_size >= 100 AND font_size <= 240)),
   created_at timestamp with time zone DEFAULT now(),
   CONSTRAINT users_nickname_group_ministry_unique UNIQUE (nickname, group_code, ministry_cd),
   CONSTRAINT users_group_code_fkey FOREIGN KEY (group_code)

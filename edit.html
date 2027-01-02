@@ -186,8 +186,12 @@
     document.getElementById('backBtn').onclick = () =>
       location.href = `record.html?nickname=${encodeURIComponent(nickname || '')}&group=${encodeURIComponent(groupCode)}&ministry=${encodeURIComponent(ministryCode)}`
 
+    function normalizeFontSize(value) {
+      return Math.min(240, Math.max(100, Number(value) || 120))
+    }
+
     function updateFontSizePreview(value) {
-      const fontSizePct = Math.min(240, Math.max(100, Number(value) || 120))
+      const fontSizePct = normalizeFontSize(value)
       document.getElementById('fontSizeValue').textContent = `${fontSizePct}%`
       document.getElementById('fontSizeSample').style.fontSize = `${fontSizePct / 120}em`
     }
@@ -196,9 +200,9 @@
       updateFontSizePreview(event.target.value)
     )
 
-    // 사용자 정보 로드 (성경 버전 포함)
+    // 사용자 정보 로드 (성경 버전 및 글자 크기 포함)
     async function loadUser() {
-      const { data: user } = await sb.from('users').select('bible_ver_cd')
+      const { data: user } = await sb.from('users').select('bible_ver_cd, font_size')
         .eq('nickname', nickname).eq('group_code', groupCode).eq('use_yn', 'Y').maybeSingle()
       if (!user) {
         location.replace(`index.html?group=${encodeURIComponent(groupCode)}&ministry=${encodeURIComponent(ministryCode)}`)
@@ -209,7 +213,11 @@
       } else {
         document.getElementById('inputBibleVer').value = 'KJV'
       }
-      const fontSizePct = Number(localStorage.getItem(fontSizeKey())) || 120
+      const rawFontSize = user.font_size ?? localStorage.getItem(fontSizeKey())
+      const fontSizePct = normalizeFontSize(rawFontSize)
+      if (user.font_size != null) {
+        localStorage.setItem(fontSizeKey(), String(fontSizePct))
+      }
       document.getElementById('inputFontSize').value = fontSizePct
       updateFontSizePreview(fontSizePct)
     }
@@ -384,7 +392,7 @@
       const newNickname = document.getElementById('inputNickname').value.trim()
       const newGroup    = document.getElementById('inputGroup').value.trim()
       const newBibleVer = document.getElementById('inputBibleVer').value.trim()
-      const fontSizePct = Number(document.getElementById('inputFontSize').value)
+      const fontSizePct = normalizeFontSize(document.getElementById('inputFontSize').value)
 
       if (!newNickname) { showError('닉네임을 입력해주세요.'); return }
       if (!isValidNickname(newNickname)) { showError('한글, 영문, 숫자, 공백, 기호(-_.())만 사용 가능합니다'); return }
@@ -435,11 +443,14 @@
       }
 
       const { error } = await sb.from('users')
-        .update({ nickname: newNickname, group_code: newGroup, bible_ver_cd: newBibleVer })
+        .update({ nickname: newNickname, group_code: newGroup, bible_ver_cd: newBibleVer, font_size: fontSizePct })
         .eq('id', user.id).eq('use_yn', 'Y')
       if (error) { showError('저장 중 오류가 발생했습니다.'); return }
 
-      localStorage.setItem(fontSizeKey(newNickname, newGroup), String(fontSizePct))
+      const oldKey = fontSizeKey()
+      const newKey = fontSizeKey(newNickname, newGroup)
+      if (oldKey !== newKey) localStorage.removeItem(oldKey)
+      localStorage.setItem(newKey, String(fontSizePct))
       location.href = `record.html?nickname=${encodeURIComponent(newNickname)}&group=${encodeURIComponent(newGroup)}&ministry=${encodeURIComponent(ministryCode)}`
     }
 
